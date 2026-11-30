@@ -33,22 +33,22 @@ We will first show that any function approximated at $2n$ points can be approxim
 \end{array}\]
 
 
-is orthogonal over the set of $2n$ points  
+is orthogonal over the set of $2m$ points  
 
-\[-\pi, -\pi + \frac{\pi}{2n}, -\pi + \frac{\pi}{n}, \ldots, \pi - \frac{\pi}{n},\pi - \frac{\pi}{2n}\]
+\[-\pi, -\pi + \frac{\pi}{m}, -\pi + \frac{2\pi}{m}, \ldots, \pi - \frac{2\pi}{m},\pi - \frac{\pi}{m}\]
 
-The orthogonality relations, when $k \leq n, m \leq n$, are
+Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality relations, when $k \leq m$ and $l \leq k$, are
 
 \begin{align}
-    \sum_{x=0}^{2n-1} \sin \frac{\pi}{n}kx \sin \frac{\pi}{n}mx & = \begin{cases}
-        0 & \text{if } k \neq m \\
-        n & \text{if } k = m \neq 0 \\        
-    \end{cases} \label{ortho sine sine}\\
-    \sum_{x=0}^{2n-1} \sin \frac{\pi}{n}kx \cos \frac{\pi}{n}mx & = 0 \label{ortho sine cosine}\\
-    \sum_{x=0}^{2n-1} \cos \frac{\pi}{n}kx \cos \frac{\pi}{n}mx & = \begin{cases}
-        0 & \text{if } k \neq m \\
-        n & \text{if } k = m \neq 0 \\
-    \end{cases} \label{ortho cosine cosine}
+    \sum_{j=0}^{2m-1} \sin kx_j \sin lx_j & = \begin{cases}
+        0 & \text{if } k \neq l \\
+        n & \text{if } k = l \neq 0 \\        
+    \end{cases} \label{eq:ortho sine sine}\\
+    \sum_{j=0}^{2m-1} \sin kx_j \cos lx_j & = 0 \label{eq:ortho sine cosine}\\
+    \sum_{j=0}^{2m-1} \cos kx_j \cos lx_j & = \begin{cases}
+        0 & \text{if } k \neq l \\
+        n & \text{if } k = l \neq 0 \\
+    \end{cases} \label{eq:ortho cosine cosine}
 \end{align}
 
 To show that these relations hold, we can use the trigonometric identities
@@ -58,56 +58,116 @@ To show that these relations hold, we can use the trigonometric identities
     \cos A \cos B & = \frac{1}{2} \left( \cos(A-B) + \cos(A+B) \right).
 \end{align*}
 
-\textbf{Proposition 1:} The orthogonality relation in (\ref{ortho sine sine}) holds.
+\textbf{Proposition 1:} The orthogonality relation in (\ref{eq:ortho sine sine}) holds.
 
 First, suppose that $k \neq m$. Then, we have
-\begin{align*}
-    \sum_{x=0}^{2n-1} \sin \frac{\pi}{n}kx \sin \frac{\pi}{n}mx & = \sum_{x=0}^{2n-1}\frac{1}{2}\biggl( \cos\left(\frac{\pi}{n}kx-\frac{\pi}{n}mx\right) - \cos\left(\frac{\pi}{n}kx+\frac{\pi}{n}mx\right)\biggr) \\
-    & = \frac{1}{2}\sum_{x=0}^{2n-1}\biggl( \left( \cos\left(\frac{\pi}{n}x\left(k-m\right)\right)\right) - \cos\left(\frac{\pi}{n}x\left(k+m\right) \right)\biggr) \\
-\end{align*}
-
-\[\sum_{x=0}^{2n-1} \sin \frac{\pi}{n}kx \sin \frac{\pi}{n}mx = \begin{cases}
-        0 & \text{if } k \neq m \\
-        n & \text{if } k = m \neq 0 \\        
-    \end{cases}\]
 
 
 $\blacksquare$
 
-\textbf{Proposition 2:} The orthogonality relation in (\ref{ortho sine cosine}) holds.
+\textbf{Proposition 2:} The orthogonality relation in (\ref{eq:ortho sine cosine}) holds.
 
 $\blacksquare$
 
-\textbf{Proposition 3:} The orthogonality relation in (\ref{ortho cosine cosine}) holds.
+\textbf{Proposition 3:} The orthogonality relation in (\ref{eq:ortho cosine cosine}) holds.
 
 $\blacksquare$
 
 Suppose $f(x)$ is an arbitrary function. Since each of the above functions is orthogonal to each other, we can write $f(x)$ as a linear combination of these functions, so
 
-\[f(x) = \frac{a_0}{2} + \sum_{k=1}^{n-1} \left( a_k \cos \frac{\pi}{n}kx + b_k \sin \frac{\pi}{n}kx \right) + \frac{a_n}{2} \cos \frac{\pi}{n}mx.\]
+\[f(x) = \frac{a_0}{2} + \sum_{k=1}^{m-1} \left( a_k \cos kx + b_k \sin kx \right) + \frac{a_m}{2} \cos mx.\]
 
-Then, we can use the orthogonality relations to solve for the coefficients $a_k$ and $b_k$. For example, to solve for $a_k$, we multiply both sides of the equation by $\cos \frac{\pi}{n}mx$ and sum over all $x$ from $0$ to $2n-1$. Thus, we have
+Then, we can use the orthogonality relations to solve for the coefficients $a_k$ and $b_k$. For example, to solve for $a_k$, we multiply both sides of the equation by $\cos kx_j$ and sum over all $x_j$ from $j=0$ to $j=2m-1$. Thus, we have
 
 \begin{align*}
-    \sum_{j=1}^{2n-1} f(x) \cos \frac{\pi}{n}mx = & \sum_{j=1}^{2n-1} \left(\frac{a_0}{2} + \sum_{k=1}^{n-1} \left( a_k \cos \frac{\pi}{n}kx + b_k \sin \frac{\pi}{n}kx \right) + \frac{a_n}{2} \cos \frac{\pi}{n}mx\right)\left(\cos \frac{\pi}{n}mx\right) \\
-    = & \sum_{j=1}^{2n-1} \frac{a_0}{2}\cos \frac{\pi}{n}mx + \sum_{j=1}^{2n-1}\sum_{k=1}^{n-1} \left( a_k \cos \frac{\pi}{n}kx\cos \frac{\pi}{n}mx + b_k \sin \frac{\pi}{n}kx \cos \frac{\pi}{n}mx\right)  \\
-    {} & + \sum_{j=1}^{2n-1}\frac{a_n}{2} \cos \frac{\pi}{n}mx\cos \frac{\pi}{n}mx \\
-    = 0 + na_m + 0
-    = na_m
+    \sum_{j=0}^{2m-1} f(x_j) \cos kx_j = & \sum_{j=0}^{2m-1} \left(\frac{a_0}{2} + \sum_{l=1}^{m-1} \left( a_l \cos lx_j + b_l \sin lx_j \right) + \frac{a_m}{2} \cos mx_j\right)\left(\cos kx_j\right) \\
+    = & \sum_{j=0}^{2m-1} \frac{a_0}{2}\cos kx_j + \sum_{0=1}^{2m-1}\sum_{l=1}^{m-1} \left( a_l \cos lx_j\cos kx_j + b_l \sin lx_j \cos kx_j\right)  \\
+    {} & + \sum_{j=0}^{2m-1}\frac{a_m}{2} \cos mx\cos kx \\
+    & = 0 + ma_k + 0 \\
+    & = ma_k
 \end{align*}
 
 Likewise, from \cite{hamming}, we also have
 
-\[\sum_{k=0}^{2n-1} f(x) = na_0\]
-\[\sum_{k=0}^{2n-1} f(x)\cos \pi x = na_n\]
-\[\sum_{k=0}^{2n-1} f(x) \sin \frac{\pi}{n}mk = nb_m\]
+\begin{align*}
+    \sum_{j=0}^{2m-1} f(x_j) &= ma_0 \\
+    \sum_{j=0}^{2m-1} f(x_j)\cos mx_j &= ma_m \\
+    \sum_{j=0}^{2m-1} f(x_j) \sin kx_j& = mb_k.
+\end{align*}
 
 Thus, the desired coefficients are given by
 
-\[a_k = \frac{1}{n} \sum_{j=0}^{2n-1} f(x) \cos \frac{\pi}{n}kx_j \text{ for }k=0, 1, 2, \ldots, n-1, n\]
-\[b_k = \frac{1}{n} \sum_{j=0}^{2n-1} f(x) \sin \frac{\pi}{n}kx_j \text{ for }k=1, 2, \ldots, n-1.\]
+\[a_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \cos kx_j \text{ for }k=0, 1, 2, \ldots, m-1, m\]
+\[b_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \sin kx_j \text{ for }k=1, 2, \ldots, m-1\]
 
 These formulas work to find the coefficients we need, however, the time complexity is $O(n^2)$ \cite{brigham}. Finding a faster algorithm was vital to making it practical to use for all types of digital processing. In 1965, J. W. Cooley and J. W. Tukey published a paper on the algorithm known as the fast Fourier transform, which only as a time complexity of $O(n \log n)$ \cite{textbook}. Rather than use the above definitions for $a_k$ and $b_k$, a set of complex coefficients is first calculated, and $a_k$ and $b_k$ are defined from these complex coeffficients.
+
+If $a_k + ib_k$, where $i$ is the imaginary constant $\sqrt{-1}$, then finding each $a_k$ and $b_k$ is as simple as finding either the real or imaginary part respectively of $a_k + ib_k$. For $k = 0, 1, \ldots, 2m-1$, we then have
+
+\begin{align*}
+    a_k + ib_k & = \frac{1}{m} \sum_{j=0}^{2m-1} y_j \cos k x_j + i \frac{1}{m} \sum_{j=0}^{2m-1} y_j \sin k x_j \\
+    & = \frac1 m \sum_{j=0}^{2m-1} y_j \left(\cos kx_j + i\sin kx_j\right) \\
+    & = \frac{1}{m} \sum_{j=0}^{2m-1}y_j e^{ikx_j} \\
+    & = \frac{1}{m} \sum_{j=0}^{2m-1}y_j e^{ik\left(-\pi + \frac{j\pi}{m}\right)} \\
+    & = \frac{1}{m} \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}}e^{-i\pi k} \\
+    & = \frac{1}{m}\left(-1\right)^k \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}}
+\end{align*}
+
+Let 
+
+\begin{equation}
+    c_k = \sum_{j=0}^{2m-1} y_j e^{\frac{ijk\pi}{m}}. \label{eq:c}
+\end{equation}
+
+Then, we have $a_k + ib_k = \frac{1}{m} \left(-1\right)^k c_k$ for $k = 0, 1, \ldots, 2m-1$. Simply calculating each $c_k$ from this definition is not yet faster than the standard discrete Fourier transform, however, choosing a specific way to calculate each $c_k$ gives the fastest known method.
+
+The following calculation comes from \cite{textbook}. Consider $c_k + c_{m+k}$. When $0 \leq k \leq m-1$, we have 
+
+\begin{align*}
+    c_k + c_{m+k} & = \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}} + \sum_{j=0}^{2m-1}y_j e^{\frac{ij(m+k)\pi}{m}} \\
+    & = \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}} \left(1+e^{ij\pi}\right).
+\end{align*}
+
+Since $1+e^{ij\pi}$ is 2 when $j$ is even and 0 when $j$ is odd, we only need to sum the $m$ terms where $j$ is even, so
+
+\begin{align}
+    c_k + c_{m+k} & = \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}} \left(1+e^{ij\pi}\right) \nonumber \\
+    & = 2\sum_{j=0}^{m-1}y_{2j} e^{\frac{i(2j)k\pi}{m}} \nonumber \\
+    & = 2\sum_{j=0}^{m-1}y_{2j} e^{\frac{ijk\pi}{(m/2)}}. \label{eq:c+c}
+\end{align}
+
+Likewise, when we calculate $c_k - c_{m+k}$, we have
+
+\begin{align}
+    c_k - c_{m+k} & = \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}} - \sum_{j=0}^{2m-1}y_j e^{\frac{ij(m+k)\pi}{m}} \nonumber \\
+    & = \sum_{j=0}^{2m-1}y_j e^{\frac{ijk\pi}{m}} \left(1-e^{ij\pi}\right)\nonumber  \\
+    & = 2\sum_{j=0}^{m-1}y_{2j+1} e^{\frac{i(2j+1)k\pi}{m}}\nonumber  \\
+    & = 2e^{\frac{ik\pi}{m}}\sum_{j=0}^{m-1}y_{2j+1} e^{\frac{ijk\pi}{(m/2)}} \label{eq:c-c}
+\end{align}
+
+since $1-e^{ij\pi}$ is 0 when $j$ is even and 2 when $j$ is odd. If the values of $c_k + c_{m+k}$ and $c_k - c_{m+k}$ are known, that it is trivial to determine $c_k$ and $c_{m+k}$. Since the number of additions is similar to the number of multiplications required, we will focus on only the number of multiplication operations when considering the relative speed of an algorithm. Consider the number of multiplications needed to find each $c_k$ using equation \ref{eq:c} (for $0 \leq k \leq 2m-1$) compared to using equations \ref{eq:c+c} and \ref{eq:c-c}. Originally, there are $2m$ complex multiplications for each of the coefficients $c_0, c_1, \ldots, c_{2m-1}$, so there would be $4m^2$ total multipications. Hoever, equation \ref{eq:c+c} only uses $m$ multiplications, and equation \ref{eq:c-c} uses $m+1$ operations, so only $(m+m+1)(m) = 2m^2 + m$ total operations would be need. While this is faster, the time complexity is still on the order of $m^2$. The power of the fast Fourier transform comes from applying this step recursively, since both equations \ref{eq:c+c} and \ref{eq:c-c} are in the same format of equation \ref{eq:c}, we can use the same substitution to have a total of $m^2 + 2m$ operations. Applying it again gives $\frac{1}{2}m^2 + m$ operations. By repeating the process $r$ times, the total number of multiplications needed becomes
+
+\[\frac{m^2}{2^{r-2}} + mr\]
+
+and, since $m = 2^p$ for some positive integer $p$, we can rewrite this as
+
+\begin{align*}
+    \frac{m^2}{2^{r-2}} + mr &= \frac{(2^p)^2}{2^{r-2}} + (2^p)r \\
+    &= \frac{2^{2p}}{2^{r-2}} + (2^p)r \\
+    &= 2^{2p-r+2} + (2^p)r 
+\end{align*}
+
+and, letting $r = p+1$, then
+
+\begin{align*}
+    \frac{m^2}{2^{r-2}} + mr &= 2^{2p-(p+1)+2} + (2^p)(p+1) \\
+    &= 2^{p+1} + (2^p)(p+1) \\
+    &= 2 (2^p) + (p+1)(2^p) \\
+    &= (p+3) (2^p) \\
+    &= p 2^p + 3 (2^p). \\
+\end{align*}
+
+Since $m = 2^p$ implies that $p = \log_2 m$, the number of multiplications becomes $m \log_2 m + 3m$, so the time complexity is $O(m \log_2 m)$ as desired.
 
 \section*{Algorithm Overview}
 
