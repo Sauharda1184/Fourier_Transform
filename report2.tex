@@ -37,21 +37,22 @@ is orthogonal over the set of $2m$ points
 
 \[-\pi, -\pi + \frac{\pi}{m}, -\pi + \frac{2\pi}{m}, \ldots, \pi - \frac{2\pi}{m},\pi - \frac{\pi}{m}\]
 
-Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality relations, when $k \leq m$ and $l \leq k$, are
+Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality relations, when $k \leq m$ and $l \leq m$, are
 
 \begin{align}
     \sum_{j=0}^{2m-1} \sin kx_j \sin lx_j & = \begin{cases}
         0 & \text{if } k \neq l \\
-        n & \text{if } k = l \neq 0 \\        
+        m & \text{if } k = l \neq 0 \\        
     \end{cases} \label{eq:ortho sine sine}\\
     \sum_{j=0}^{2m-1} \sin kx_j \cos lx_j & = 0 \label{eq:ortho sine cosine}\\
     \sum_{j=0}^{2m-1} \cos kx_j \cos lx_j & = \begin{cases}
         0 & \text{if } k \neq l \\
-        n & \text{if } k = l \neq 0 \\
+        m & \text{if } k = l \neq 0 \\
     \end{cases} \label{eq:ortho cosine cosine}
 \end{align}
 
-To show that these relations hold, we can use the trigonometric identities
+To show that these relations hold, we will use Lemma 8.12 from \cite{textbook} along with the following trigonometric identities
+
 \begin{align*}
     \sin A \sin B & = \frac{1}{2} \left( \cos(A-B) - \cos(A+B) \right) \\
     \sin A \cos B & = \frac{1}{2} \left( \sin(A-B) + \sin(A+B) \right) \\
@@ -60,12 +61,44 @@ To show that these relations hold, we can use the trigonometric identities
 
 \textbf{Proposition 1:} The orthogonality relation in (\ref{eq:ortho sine sine}) holds.
 
-First, suppose that $k \neq m$. Then, we have
+Using the product-to-sum identity for $\sin A \sin B$, we have
 
+\begin{align*}
+    \sum_{j=0}^{2m-1} \sin kx_j \sin lx_j & = \sum_{j=0}^{2m-1} \frac{1}{2} \left( \cos((k-l)x_j) - \cos((k+l)x_j) \right) \\
+    & = \frac{1}{2} \sum_{j=0}^{2m-1} \cos((k-l)x_j) - \frac{1}{2} \sum_{j=0}^{2m-1} \cos((k+l)x_j)
+\end{align*}
+
+We consider the cases where $k \neq l$ and where $k = l \neq 0$.
+
+\textbf{Case 1:} $k \neq l$. From Lemma 8.12 in \cite{textbook},
+
+\[\sum_{j=0}^{2m-1} \cos r x_j = 0\]
+
+when $r$ is not a multiple of $2m$. From $k \neq l$ and $0 \leq k, l \leq m$ it follows that $k-l$ is not a multiple of $2m$. Likewise, these also imply $k+l$ is also not a multiple of $2m$. Thus, both sums are equal to 0, so the entire sum is equal to 0.
+
+\textbf{Case 2:} $k = l \neq 0$. When substituting $k = l$ into the sum, we have
+
+\[\sum_{j=0}^{2m-1} \sin^2 kx_j = \frac{1}{2}\sum_{j=0}^{2m-1} (1 - \cos 2kx_j) = \frac{1}{2} \left(2m\right) - \frac{1}{2}\sum_{j=0}^{2m-1}  \cos 2kx_j = m.\]
+
+Thus 
+
+\[\sum_{j=0}^{2m-1} \sin kx_j \sin lx_j = \begin{cases}
+        0 & \text{if } k \neq l \\
+        m & \text{if } k = l \neq 0 \\        
+    \end{cases}\]
 
 $\blacksquare$
 
 \textbf{Proposition 2:} The orthogonality relation in (\ref{eq:ortho sine cosine}) holds.
+
+Using the product-to-sum identity for $\sin A \cos B$, we have
+
+\begin{align*}
+    \sum_{j=0}^{2m-1} \sin kx_j \cos lx_j & = \sum_{j=0}^{2m-1} \frac{1}{2} \left( \sin((k-l)x_j) + \sin((k+l)x_j) \right) \\
+    & = \frac{1}{2} \sum_{j=0}^{2m-1} \sin((k-l)x_j) + \frac{1}{2} \sum_{j=0}^{2m-1} \sin((k+l)x_j).
+\end{align*}
+
+From Lemma 8.12 in \cite{textbook}, 
 
 $\blacksquare$
 
