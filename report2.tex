@@ -25,6 +25,9 @@ sorting=ynt
 \section*{Introduction}
 
 \section*{Mathematical Validity}
+
+\subsection*{Orthogonality Relations}
+
 We will first show that any function approximated at $2n$ points can be approximated by a Fourier series, by reproducing the approach shown in \cite{hamming}, while using the same definitions as \cite{textbook}. The set of functions 
 
 \[\begin{array}{cccccc}
@@ -37,7 +40,7 @@ is orthogonal over the set of $2m$ points
 
 \[-\pi, -\pi + \frac{\pi}{m}, -\pi + \frac{2\pi}{m}, \ldots, \pi - \frac{2\pi}{m},\pi - \frac{\pi}{m}\]
 
-Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality relations, when $k \leq m$ and $l \leq m$, are
+Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality relations, when $k \leq m-1$ and $l \leq m-1$, are
 
 \begin{align}
     \sum_{j=0}^{2m-1} \sin kx_j \sin lx_j & = \begin{cases}
@@ -51,7 +54,7 @@ Let $x_j = -\pi + \frac{j\pi}{m}$ for $0 \leq j \leq 2m-1$. The orthogonality re
     \end{cases} \label{eq:ortho cosine cosine}
 \end{align}
 
-To show that these relations hold, we will use Lemma 8.12 from \cite{textbook} along with the following trigonometric identities
+To show that these relations hold, we will use Lemma 8.12 from \cite{textbook}, given without proof as Lemma 1, along with the following trigonometric identities
 
 \begin{align*}
     \sin A \sin B & = \frac{1}{2} \left( \cos(A-B) - \cos(A+B) \right) \\
@@ -59,9 +62,14 @@ To show that these relations hold, we will use Lemma 8.12 from \cite{textbook} a
     \cos A \cos B & = \frac{1}{2} \left( \cos(A-B) + \cos(A+B) \right).
 \end{align*}
 
+\textbf{Lemma 1:} Suppose that the integer $r$ is not a multiple of $2m$. Then
+\[\sum_{j=0}^{2m-1} \cos rx_j = 0 \qquad \text{and} \qquad \sum_{j=0}^{2m-1} \sin rx_j = 0.\]
+Morevoer, if $r$ is not a multiple of $m$, then
+\[\sum_{j=0}^{2m-1} (\cos rx_j)^2 = m \qquad \text{and} \qquad \sum_{j=0}^{2m-1} (\sin rx_j)^2 = m.\]
+
 \textbf{Proposition 1:} The orthogonality relation in (\ref{eq:ortho sine sine}) holds.
 
-Using the product-to-sum identity for $\sin A \sin B$, we have
+\emph{Proof.} Using the product-to-sum identity for $\sin A \sin B$, we have
 
 \begin{align*}
     \sum_{j=0}^{2m-1} \sin kx_j \sin lx_j & = \sum_{j=0}^{2m-1} \frac{1}{2} \left( \cos((k-l)x_j) - \cos((k+l)x_j) \right) \\
@@ -70,7 +78,7 @@ Using the product-to-sum identity for $\sin A \sin B$, we have
 
 We consider the cases where $k \neq l$ and where $k = l \neq 0$.
 
-\textbf{Case 1:} $k \neq l$. From Lemma 8.12 in \cite{textbook},
+\textbf{Case 1:} $k \neq l$. From Lemma 1,
 
 \[\sum_{j=0}^{2m-1} \cos r x_j = 0\]
 
@@ -85,26 +93,58 @@ Thus
 \[\sum_{j=0}^{2m-1} \sin kx_j \sin lx_j = \begin{cases}
         0 & \text{if } k \neq l \\
         m & \text{if } k = l \neq 0 \\        
-    \end{cases}\]
-
-$\blacksquare$
+    \end{cases}. \;\;\blacksquare\]
 
 \textbf{Proposition 2:} The orthogonality relation in (\ref{eq:ortho sine cosine}) holds.
 
-Using the product-to-sum identity for $\sin A \cos B$, we have
+\emph{Proof.} Using the product-to-sum identity for $\sin A \cos B$, we have
 
 \begin{align*}
     \sum_{j=0}^{2m-1} \sin kx_j \cos lx_j & = \sum_{j=0}^{2m-1} \frac{1}{2} \left( \sin((k-l)x_j) + \sin((k+l)x_j) \right) \\
     & = \frac{1}{2} \sum_{j=0}^{2m-1} \sin((k-l)x_j) + \frac{1}{2} \sum_{j=0}^{2m-1} \sin((k+l)x_j).
 \end{align*}
 
-From Lemma 8.12 in \cite{textbook}, 
+We consider the two cases where $k=l$ and $k \neq l$. 
+\textbf{Case 1:} $k \neq l$. Since $k-l$ and $k+l$ are not multiples of $2m$, by Lemma 1 both sums are equal to 0, so the entire sum is equal to 0.
 
-$\blacksquare$
+\textbf{Case 2:} $k = l \neq 0$.
+
+Substituting $k = l$ into the sum, we have
+
+\[\sum_{j=0}^{2m-1} \sin kx_j \cos kx_j = \frac{1}{2}\sum_{j=0}^{2m-1} \left( \sin 0 + \sin 2kx_j \right) = \frac{1}{2}\sum_{j=0}^{2m-1} \sin 2kx_j = 0.\]
+
+Thus, we have
+
+\[\sum_{j=0}^{2m-1} \sin kx_j \cos lx_j = 0. \;\;\blacksquare\]
+
 
 \textbf{Proposition 3:} The orthogonality relation in (\ref{eq:ortho cosine cosine}) holds.
 
-$\blacksquare$
+\emph{Proof.} We use the product-to-sum identity for $\cos A \cos B$ to get
+
+\begin{align*}
+    \sum_{j=0}^{2m-1} \cos kx_j \cos lx_j & = \sum_{j=0}^{2m-1} \frac{1}{2} \left( \cos((k-l)x_j) + \cos((k+l)x_j) \right) \\
+    & = \frac{1}{2} \sum_{j=0}^{2m-1} \cos((k-l)x_j) + \frac{1}{2} \sum_{j=0}^{2m-1} \cos((k+l)x_j).
+\end{align*}
+
+and we consider the cases $k \neq l$ and $k = l \neq 0$.
+
+\textbf{Case 1:} $k \neq l$. Since $k-l$ and $k+l$ are not multiples of $2m$, by Lemma 1 both sums are equal to 0, so the entire sum is equal to 0.
+
+\textbf{Case 2:} $k = l \neq 0$.
+
+Substituting $k = l$ into the sum, we have
+
+\[\sum_{j=0}^{2m-1} \cos kx_j \cos kx_j = \frac{1}{2}\sum_{j=0}^{2m-1} \left( \cos 0 + \cos 2kx_j \right) = \frac{1}{2}\sum_{j=0}^{2m-1} 1 + \frac{1}{2}\sum_{j=0}^{2m-1} \cos 2kx_j = m + 0 = m.\]
+
+Thus, we have
+
+\[\sum_{j=0}^{2m-1} \cos kx_j \cos lx_j = \begin{cases}
+        0 & \text{if } k \neq l \\
+        m & \text{if } k = l \neq 0 \\
+    \end{cases}. \;\;\blacksquare\]
+
+\subsection*{Fourier Coefficients}
 
 Suppose $f(x)$ is an arbitrary function. Since each of the above functions is orthogonal to each other, we can write $f(x)$ as a linear combination of these functions, so
 
@@ -114,7 +154,7 @@ Then, we can use the orthogonality relations to solve for the coefficients $a_k$
 
 \begin{align*}
     \sum_{j=0}^{2m-1} f(x_j) \cos kx_j = & \sum_{j=0}^{2m-1} \left(\frac{a_0}{2} + \sum_{l=1}^{m-1} \left( a_l \cos lx_j + b_l \sin lx_j \right) + \frac{a_m}{2} \cos mx_j\right)\left(\cos kx_j\right) \\
-    = & \sum_{j=0}^{2m-1} \frac{a_0}{2}\cos kx_j + \sum_{0=1}^{2m-1}\sum_{l=1}^{m-1} \left( a_l \cos lx_j\cos kx_j + b_l \sin lx_j \cos kx_j\right)  \\
+    = & \sum_{j=0}^{2m-1} \frac{a_0}{2}\cos kx_j + \sum_{j=0}^{2m-1}\sum_{l=1}^{m-1} \left( a_l \cos lx_j\cos kx_j + b_l \sin lx_j \cos kx_j\right)  \\
     {} & + \sum_{j=0}^{2m-1}\frac{a_m}{2} \cos mx\cos kx \\
     & = 0 + ma_k + 0 \\
     & = ma_k
@@ -131,9 +171,11 @@ Likewise, from \cite{hamming}, we also have
 Thus, the desired coefficients are given by
 
 \[a_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \cos kx_j \text{ for }k=0, 1, 2, \ldots, m-1, m\]
-\[b_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \sin kx_j \text{ for }k=1, 2, \ldots, m-1\]
+\[b_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \sin kx_j \text{ for }k=1, 2, \ldots, m-1.\]
 
-These formulas work to find the coefficients we need, however, the time complexity is $O(n^2)$ \cite{brigham}. Finding a faster algorithm was vital to making it practical to use for all types of digital processing. In 1965, J. W. Cooley and J. W. Tukey published a paper on the algorithm known as the fast Fourier transform, which only as a time complexity of $O(n \log n)$ \cite{textbook}. Rather than use the above definitions for $a_k$ and $b_k$, a set of complex coefficients is first calculated, and $a_k$ and $b_k$ are defined from these complex coeffficients.
+\subsection*{Complex Coefficients}
+
+The previous formulas work to find the coefficients we need, however, the time complexity is $O(n^2)$ \cite{brigham}. Finding a faster algorithm was vital to making it practical to use for all types of digital processing. In 1965, J. W. Cooley and J. W. Tukey published a paper on the algorithm known as the fast Fourier transform, which only as a time complexity of $O(n \log n)$ \cite{textbook}. Rather than use the above definitions for $a_k$ and $b_k$, a set of complex coefficients is first calculated, and $a_k$ and $b_k$ are defined from these complex coeffficients.
 
 If $a_k + ib_k$, where $i$ is the imaginary constant $\sqrt{-1}$, then finding each $a_k$ and $b_k$ is as simple as finding either the real or imaginary part respectively of $a_k + ib_k$. For $k = 0, 1, \ldots, 2m-1$, we then have
 
@@ -204,8 +246,37 @@ Since $m = 2^p$ implies that $p = \log_2 m$, the number of multiplications becom
 
 \section*{Algorithm Overview}
 
+\subsection*{Overall Strategy}
+
+In order to promote readable and concise code when using the program we have created, the user will input a the name of \texttt{.csv} file containing the data to be processed, rather than polluting the program with the data itself. By running the command \texttt{python3 fft\_interpolation.py data/my\_file.csv}, the program will attempt to find the Fourier coefficients of the data in \texttt{my\_file.csv}. After the datapoints are confirmed to be in the correct format, the program will then calculate the Fourier coefficients and output them to a new \texttt{.csv} file. The user can then use these coefficients to reconstruct the original function, or to analyze the frequency components of the data. In order to ensure that the program is functioning correctly, we have also included a testing module in \texttt{test\_fft.py} that will run a series of tests on the program to ensure that it is producing the correct output compared to the slower discrete Fourier transform algorithm, the \texttt{numpy} module \texttt{numpy.fft}, and to the actual datapoints required. Additionally, the file \texttt{plot\_results.py} can be used to view the interpolating function placed over the original data points.
+
+\subsection*{Data Validation}
+
+There are several requirements that the input data must meet in order for the program to function correctly. The .csv file must have exactly two numbers in each row $j$, the first corresponding to $x_j$ and the second to $y_j$, and any words/non-numeric characters after the optional header row are not allowed. After ensuring that the .csv file can be interpreted correctly, the next requirement is that the number of datapoints must be a power of 2. While other methods exist which can handle non-power-of-2 inputs in $n \log n$ time, as shown in \cite{winograd}, the added complexity of handling such inputs was beyond the scope of this project. In addition, the $x$ coordinates of the points must be evenly spaced and placed in ascending order for the orthogonality relations to hold.
+
+\subsection*{Python \texttt{cmath} Module}
+
+The FFT algorithm requires the use of complex numbers, which are best handled with the \texttt{cmath} module. It adds a datatype for complex numbers and operations to be applied to them. The most important feature we use in the FFT algorithm is \texttt{cmath.exp(z)}, which calculates $e^{z}$ for some complex number $z$. Additionally, when we are finding the Fourier coefficients, we use the functions \texttt{.real} and \texttt{.imag} to get the real and imaginary parts of the complex coefficients, respectively.
+
+\subsection*{Coefficient Calculation}
+
+
+
+\subsection*{Testing Methods}
+
+In order to ensure that the program is functioning correctly, we have included a testing module in \texttt{test\_fft.py} that will run a series of tests on the program to ensure that it is producing the correct output compared to the slower discrete Fourier transform algorithm, the \texttt{numpy} module \texttt{numpy.fft}, and to the actual datapoints required. First, to generate sample data, the file \texttt{make\_sample\_data.py} is used to create correctly formatted \texttt{.csv} files with datapoints. In addition to Examples 1 and 2 from section 8.6 in \cite{textbook}, we have also included a periodic example with known coefficients for each frequency, a function where there is a discontinuity after each period, a sawtooth wave, and a square wave. After the datapoints are written into each file, we verify that the interpolating function gotten from the Fourier coefficients match the desired output in 3 diferent ways. First, we compare the output of our program to the output of the slower discrete Fourier transform algorithm. Second, we compare the coefficients to those outputted by the \texttt{numpy.fft} method. Finally, we compare the interpolating function to the original datapoints to ensure that they match. If any of these tests fail, the program will output an error message and terminate.
+
+In addition to these tests, we ensure that our data validation correctly identifies incorrectly formatted data. We ensure that each of the following scenarios are correctly flagged as errors and the program terminates:
+
+\begin{enumerate}
+    \item The number of points is not a power of 2.
+    \item The $x$ coordinates are not evenly spaced.
+    \item The \texttt{.csv} file contains non-numeric characters after the header row.
+    \item The \texttt{.csv} file contains any \texttt{nan} values.
+\end{enumerate}
 
 \section*{Conclusion}
+
 
 
 \printbibliography[
