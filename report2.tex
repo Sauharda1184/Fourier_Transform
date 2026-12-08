@@ -172,7 +172,7 @@ Likewise, from \cite{hamming}, we also have
 
 Thus, the desired coefficients are given by
 
-\[a_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \cos kx_j \text{ for }k=0, 1, 2, \ldots, m-1, m\]
+\[a_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \cos kx_j \text{ for }k=0, 1, \ldots, m\]
 \[b_k = \frac{1}{m} \sum_{j=0}^{2m-1} f(x_j) \sin kx_j \text{ for }k=1, 2, \ldots, m-1.\]
 
 \subsection*{Complex Coefficients}
@@ -262,71 +262,37 @@ The FFT algorithm requires the use of complex numbers, which are best handled wi
 
 \subsection*{Coefficient Calculation}
 
-The complex coefficients $c_0, c_1, \dots, c_{2m-1}$ of equation (\ref{eq:c}) are
-computed by the function \texttt{fft(y, m, p)}, and the function
-\texttt{get\_coefficients(c, m)} converts them into the Fourier coefficients
-$a_k$ and $b_k$. Both functions follow the fast Fourier transform algorithm of
-Section~8.6 in \cite{textbook}, and the code is commented with the corresponding step
-numbers so that it can be read alongside the textbook.
+The complex coefficients $c_0, c_1, \dots, c_{2m-1}$ of equation (\ref{eq:c}) are computed by the function \texttt{fft(y, m, p)}, and the function \texttt{get\_coefficients(c, m)} converts them into the Fourier coefficients $a_k$ and $b_k$. Both functions follow the fast Fourier transform algorithm of Section~8.6 in \cite{textbook}, and the code is commented with the corresponding step numbers so that it can be read alongside the textbook.
 
 \paragraph{Preparing the data.}
-Equation (\ref{eq:c}) assumes that the data are given at the points
-$x_j = -\pi + j\pi/m$, but a user's data may lie on any interval. After the
-data have been validated, the program records the first $x$-value
-$x_{\text{start}}$ and the spacing $h$ between consecutive points, and sets
-$x_{\text{end}} = x_{\text{start}} + 2mh$, one step past the last data point.
-Each $x$-value is then mapped to
+Equation (\ref{eq:c}) assumes that the data are given at the points $x_j = -\pi + j\pi/m$, but a user's data may lie on any interval. After the data have been validated, the program records the first $x$-value $x_{\text{start}}$ and the spacing $h$ between consecutive points, and sets $x_{\text{end}} = x_{\text{start}} + 2mh$, one step past the last data point. Each $x$-value is then mapped to
+
 \[
   z = \pi\left(\frac{2\,(x - x_{\text{start}})}{x_{\text{end}} - x_{\text{start}}} - 1\right),
 \]
-which sends the data points exactly to $z_j = -\pi + j\pi/m$. The right-hand
-endpoint is excluded because the interpolating polynomial is periodic: a point
-at $z = \pi$ would repeat the point at $z = -\pi$. The coefficient calculation
-itself uses only the values $y_j$; the mapping is needed again only when the
-interpolating polynomial is evaluated in the user's original units.
+which sends the data points exactly to $z_j = -\pi + j\pi/m$. The right-hand endpoint is excluded because the interpolating polynomial is periodic: a point at $z = \pi$ would repeat the point at $z = -\pi$. The coefficient calculation itself uses only the values $y_j$; the mapping is needed again only when the interpolating polynomial is evaluated in the user's original units.
 
 \paragraph{Setup (Steps 1--4).}
-The program computes $\zeta = e^{\pi i/m}$ using the \texttt{cmath} module,
-\texttt{zeta = cmath.exp(cmath.pi * 1j / m)}, and stores the powers
-$\xi_j = \zeta^j$ for $j = 0, 1, \dots, 2m$ in a table, so that no power of
-$\zeta$ is computed more than once. Only the powers with $j \le m$ are
-calculated directly, since $\zeta^{m} = e^{\pi i} = -1$ gives
-$\zeta^{j+m} = -\zeta^{j}$. A working list $c$ is initialized with the data
-values $y_0, y_1, \dots, y_{2m-1}$.
+The program computes $\zeta = e^{\pi i/m}$ using the \texttt{cmath} module, \texttt{zeta = cmath.exp(cmath.pi * 1j / m)}, and stores the powers $\xi_j = \zeta^j$ for $j = 0, 1, \dots, 2m$ in a table, so that no power of $\zeta$ is computed more than once. Only the powers with $j \le m$ are calculated directly, since $\zeta^{m} = e^{\pi i} = -1$ gives $\zeta^{j+m} = -\zeta^{j}$. A working list $c$ is initialized with the data values $y_0, y_1, \dots, y_{2m-1}$.
 
 \paragraph{Passes (Steps 5--12).}
-Equations (\ref{eq:c+c}) and (\ref{eq:c-c}) show that the coefficients can be obtained from sums
-with half as many terms, and that this halving can be repeated. The algorithm
-in \cite{textbook} carries out the repeated halving without recursion, in
-$p + 1 = \log_2(2m)$ passes over the single list $c$. In each pass the entries
-are combined in pairs that are $M$ positions apart, where $M = m$ in the first
-pass and $M$ is halved after every pass. Each pair is updated by
+Equations (\ref{eq:c+c}) and (\ref{eq:c-c}) show that the coefficients can be obtained from sums with half as many terms, and that this halving can be repeated. The algorithm in \cite{textbook} carries out the repeated halving without recursion, in $p + 1 = \log_2(2m)$ passes over the single list $c$. In each pass the entries are combined in pairs that are $M$ positions apart, where $M = m$ in the first pass and $M$ is halved after every pass. Each pair is updated by
 \[
   \eta = c_{K+M}\,\xi_{K_2}, \qquad
   c_{K+M} \leftarrow c_K - \eta, \qquad
   c_K \leftarrow c_K + \eta,
 \]
-so a single complex multiplication produces two new values, a sum and a
-difference. The index $K_2$ of the required power of $\zeta$ is found in
-Step~8: the program removes the last $q$ binary digits of $K$ by computing
-$K_1 = \lfloor K/2^q \rfloor$, where $q$ decreases from $p$ to $0$ over the
-passes, and then reverses the $p+1$ binary digits of $K_1$ using the function
-\texttt{reverse\_bits}. All updates are made in place, so no additional
-storage is needed, and the passes use $m(p+1) = m\log_2 m + m$ complex
-multiplications in total, in agreement with the $O(m\log_2 m)$ count derived
-above.
+so a single complex multiplication produces two new values, a sum and a difference. The index $K_2$ of the required power of $\zeta$ is found in
+Step~8: the program removes the last $q$ binary digits of $K$ by computing $K_1 = \lfloor K/2^q \rfloor$, where $q$ decreases from $p$ to $0$ over the
+passes, and then reverses the $p+1$ binary digits of $K_1$ using the function \texttt{reverse\_bits}. All updates are made in place, so no additional
+storage is needed, and the passes use $m(p+1) = m\log_2 m + m$ complex multiplications in total, in agreement with the $O(m\log_2 m)$ count derived above.
 
 \paragraph{Reordering (Steps 13--16).}
-After the final pass, every coefficient $c_k$ has been computed, but the values
-are stored in \emph{bit-reversed order}: position $j$ of the list holds the
-coefficient whose index is obtained by writing $j$ with $p+1$ binary digits
-and reading the digits backwards. This happens because each pass separates the
-coefficients according to one binary digit of their index, beginning with the
-last digit. To restore the natural order, the program computes
-$j = \texttt{reverse\_bits}(K, p+1)$ for each position $K$ and swaps $c_K$ and
-$c_j$ whenever $j > K$, so that each pair is exchanged exactly once. Positions
-whose binary representation reads the same in both directions are left
-unchanged.
+After the final pass, every coefficient $c_k$ has been computed, but the values are stored in \emph{bit-reversed order}: position $j$ of the list holds the
+coefficient whose index is obtained by writing $j$ with $p+1$ binary digits and reading the digits backwards. This happens because each pass separates the
+coefficients according to one binary digit of their index, beginning with the last digit. To restore the natural order, the program computes
+$j = \texttt{reverse\_bits}(K, p+1)$ for each position $K$ and swaps $c_K$ and $c_j$ whenever $j > K$, so that each pair is exchanged exactly once. Positions
+whose binary representation reads the same in both directions are left unchanged.
 
 \paragraph{From $c_k$ to $a_k$ and $b_k$ (Steps 17--18).}
 Using $a_k + i\,b_k = \frac{1}{m}(-1)^k c_k$, the function
@@ -340,18 +306,10 @@ and, for $k = 1, 2, \dots, m-1$,
   a_k = \operatorname{Re}\!\left[\frac{(-1)^k c_k}{m}\right], \qquad
   b_k = \operatorname{Im}\!\left[\frac{(-1)^k c_k}{m}\right].
 \]
-The factor $(-1)^k$ is computed as \texttt{cmath.exp(-1j * cmath.pi * k)},
-and the real and imaginary parts are extracted with \texttt{.real} and
-\texttt{.imag}. The coefficients are printed to the screen and saved, at full
-precision, to a file named after the input file with the suffix
-\texttt{\_coefficients.csv}. As a final check, the program evaluates the
-interpolating polynomial at every data point and reports the largest
-difference from the data.
+The factor $(-1)^k$ is computed as \texttt{cmath.exp(-1j * cmath.pi * k)}, and the real and imaginary parts are extracted with \texttt{.real} and \texttt{.imag}. The coefficients are printed to the screen and saved, at full precision, to a file named after the input file with the suffix \texttt{\_coefficients.csv}. As a final check, the program evaluates the interpolating polynomial at every data point and reports the largest difference from the data.
 
 \paragraph{Example.}
-For the four data values $y = (1, 2, 3, 4)$ we have $m = 2$, $p = 1$ and
-$\zeta = i$. Table~\ref{tab:fft-example} shows the contents of the list $c$
-after each stage.
+For the four data values $y = (1, 2, 3, 4)$ we have $m = 2$, $p = 1$ and $\zeta = i$. Table~\ref{tab:fft-example} shows the contents of the list $c$ after each stage.
 
 \begin{table}[h]
   \centering
@@ -370,15 +328,7 @@ after each stage.
   \label{tab:fft-example}
 \end{table}
 
-In the first pass, entries two positions apart are added and subtracted,
-giving $1+3$, $2+4$, $1-3$ and $2-4$. In the second pass, neighbouring entries
-are combined, with the factor $i$ used for the second pair. The resulting list
-contains $c_0, c_2, c_1, c_3$: the coefficients $c_1$ and $c_2$ occupy each
-other's positions, whose binary labels \texttt{01} and \texttt{10} are reverses
-of each other, and the reordering step exchanges them. The final values agree
-with equation (\ref{eq:c}); for example,
-$c_1 = 1 + 2i - 3 - 4i = -2 - 2i$. Steps~17 and~18 then give $a_0 = 5$,
-$a_1 = 1$, $b_1 = 1$ and $a_2 = -1$, so the interpolating polynomial is
+In the first pass, entries two positions apart are added and subtracted, giving $1+3$, $2+4$, $1-3$ and $2-4$. In the second pass, neighbouring entries are combined, with the factor $i$ used for the second pair. The resulting list contains $c_0, c_2, c_1, c_3$: the coefficients $c_1$ and $c_2$ occupy each other's positions, whose binary labels \texttt{01} and \texttt{10} are reverses of each other, and the reordering step exchanges them. The final values agree with equation (\ref{eq:c}); for example, $c_1 = 1 + 2i - 3 - 4i = -2 - 2i$. Steps~17 and~18 then give $a_0 = 5$, $a_1 = 1$, $b_1 = 1$ and $a_2 = -1$, so the interpolating polynomial is
 \[
   S(x) = \frac{5}{2} + \cos x + \sin x - \frac{1}{2}\cos 2x,
 \]
